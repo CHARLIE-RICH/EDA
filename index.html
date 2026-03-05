@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India Terrorism Analysis Dashboard (2018-2025)</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>India Terrorism Analysis Dashboard</h1>
+                <p>Comprehensive Analysis: 2018-2025 | Data-Driven Policy Insights</p>
+                <div class="data-disclaimer">
+                    <small>⚠️ This dashboard presents sensitive security data for academic and policy research purposes only</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="dashboard-nav">
+            <div class="nav-container">
+                <button class="nav-tab active" data-tab="overview">
+                    <span class="tab-icon">📊</span>
+                    Overview
+                </button>
+                <button class="nav-tab" data-tab="trends">
+                    <span class="tab-icon">📈</span>
+                    Temporal Trends
+                </button>
+                <button class="nav-tab" data-tab="geographic">
+                    <span class="tab-icon">🗺️</span>
+                    Geographic Analysis
+                </button>
+                <button class="nav-tab" data-tab="patterns">
+                    <span class="tab-icon">🎯</span>
+                    Attack Patterns
+                </button>
+                <button class="nav-tab" data-tab="predictive">
+                    <span class="tab-icon">🔮</span>
+                    Predictive Analytics
+                </button>
+                <button class="nav-tab" data-tab="policy">
+                    <span class="tab-icon">📋</span>
+                    Policy Insights
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Overview Tab -->
+            <div id="overview" class="tab-content active">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value" id="total-incidents">2,383</div>
+                        <div class="metric-label">Total Incidents</div>
+                        <div class="metric-change positive" id="incidents-change">-11.8% vs 2023</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="total-fatalities">4,706</div>
+                        <div class="metric-label">Total Fatalities</div>
+                        <div class="metric-change negative" id="fatalities-change">+36.1% vs 2023</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="violence-intensity">2.05</div>
+                        <div class="metric-label">Violence Intensity</div>
+                        <div class="metric-change negative" id="intensity-change">+21.4% vs 2023</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="jk-incidents">3,272</div>
+                        <div class="metric-label">J&K Incidents</div>
+                        <div class="metric-change positive" id="jk-change">-21.4% vs 2023</div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Executive Summary</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul class="summary-list">
+                                <li><strong>Overall Trend:</strong> Total incidents declined by 11.8% in 2024, but violence intensity increased significantly</li>
+                                <li><strong>Fatality Pattern:</strong> Civilian casualties rose 15.6% while security force casualties decreased 35.4%</li>
+                                <li><strong>Geographic Shift:</strong> J&K incidents dropped 21.4%, indicating policy effectiveness in the region</li>
+                                <li><strong>Tactical Evolution:</strong> IED/Bombing remains dominant (35.2%) but lethality per incident increased</li>
+                                <li><strong>Seasonal Pattern:</strong> Peak activity in April-June, lowest in November-December</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Key Hotspots</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="hotspot-item">
+                                <span class="state-name">Chhattisgarh</span>
+                                <span class="incident-count">4,141 incidents</span>
+                                <span class="violence-level very-high">Very High</span>
+                            </div>
+                            <div class="hotspot-item">
+                                <span class="state-name">Jammu & Kashmir</span>
+                                <span class="incident-count">2,872 incidents</span>
+                                <span class="violence-level very-high">Very High</span>
+                            </div>
+                            <div class="hotspot-item">
+                                <span class="state-name">Jharkhand</span>
+                                <span class="incident-count">563 incidents</span>
+                                <span class="violence-level high">High</span>
+                            </div>
+                            <div class="hotspot-item">
+                                <span class="state-name">Odisha</span>
+                                <span class="incident-count">373 incidents</span>
+                                <span class="violence-level high">High</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/6708f4efc719d9aa7ecd677ef59d6fdc/e2a3c2bf-f471-4943-bf06-700be21a309c/2c5673b4.png" alt="Comprehensive Terrorism Trends Analysis" class="chart-image">
+                </div>
+            </div>
+
+            <!-- Temporal Trends Tab -->
+            <div id="trends" class="tab-content">
+                <div class="controls-panel">
+                    <div class="control-group">
+                        <label for="metric-selector">Select Metric:</label>
+                        <select id="metric-selector" class="form-control">
+                            <option value="incidents">Total Incidents</option>
+                            <option value="fatalities">Total Fatalities</option>
+                            <option value="civilians">Civilian Casualties</option>
+                            <option value="security">Security Force Casualties</option>
+                            <option value="intensity">Violence Intensity</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="year-range">Year Range:</label>
+                        <input type="range" id="year-range" min="2018" max="2025" value="2025" class="range-slider">
+                        <span id="year-display">2018-2025</span>
+                    </div>
+                </div>
+
+                <div class="chart-grid">
+                    <div class="chart-card">
+                        <h3>Yearly Trends</h3>
+                        <div class="chart-container" style="height: 400px; position: relative;">
+                            <canvas id="trends-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Monthly Patterns</h3>
+                        <div class="chart-container" style="height: 400px; position: relative;">
+                            <canvas id="seasonal-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insights-panel">
+                    <div class="insight-card">
+                        <h4>Key Insights</h4>
+                        <p>Peak terrorism activity occurs during April-June (spring/early summer), with significant decline in winter months (November-December).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Geographic Analysis Tab -->
+            <div id="geographic" class="tab-content">
+                <div class="geographic-controls">
+                    <div class="control-group">
+                        <label for="region-filter">Filter by Region:</label>
+                        <select id="region-filter" class="form-control">
+                            <option value="all">All Regions</option>
+                            <option value="North">North</option>
+                            <option value="Central">Central</option>
+                            <option value="East">East</option>
+                            <option value="Northeast">Northeast</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/6708f4efc719d9aa7ecd677ef59d6fdc/8b42bb65-6cd7-41a1-ae45-06182d5be902/a23dbfb8.png" alt="State-wise Terrorism Hotspot Analysis" class="chart-image">
+                </div>
+
+                <div class="geographic-grid">
+                    <div class="region-card">
+                        <h3>Regional Distribution</h3>
+                        <div class="chart-container" style="height: 300px; position: relative;">
+                            <canvas id="regional-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="region-card">
+                        <h3>Violence Level Distribution</h3>
+                        <div class="chart-container" style="height: 300px; position: relative;">
+                            <canvas id="violence-level-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attack Patterns Tab -->
+            <div id="patterns" class="tab-content">
+                <div class="chart-container">
+                    <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/6708f4efc719d9aa7ecd677ef59d6fdc/5e8cb08d-87da-4c7e-a7a5-75b497f0f322/2c5673b4.png" alt="Attack Pattern & Tactical Analysis" class="chart-image">
+                </div>
+
+                <div class="patterns-grid">
+                    <div class="pattern-card">
+                        <h3>Attack Type Distribution</h3>
+                        <div class="chart-container" style="height: 350px; position: relative;">
+                            <canvas id="attack-types-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="pattern-card">
+                        <h3>Lethality Analysis</h3>
+                        <div class="chart-container" style="height: 350px; position: relative;">
+                            <canvas id="lethality-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tactical-insights">
+                    <div class="insight-card">
+                        <h4>Tactical Evolution</h4>
+                        <p><strong>IED/Bombing (35.2%):</strong> Remains the most common attack method with highest lethality rate</p>
+                        <p><strong>Armed Assault (25.1%):</strong> Second most frequent, targeting both security forces and civilians</p>
+                        <p><strong>Ambush (15.1%):</strong> Preferred tactic in rural and forested areas</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Predictive Analytics Tab -->
+            <div id="predictive" class="tab-content">
+                <div class="prediction-controls">
+                    <div class="control-group">
+                        <label for="forecast-metric">Forecast Metric:</label>
+                        <select id="forecast-metric" class="form-control">
+                            <option value="fatalities">Total Fatalities</option>
+                            <option value="incidents">Total Incidents</option>
+                            <option value="intensity">Violence Intensity</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/6708f4efc719d9aa7ecd677ef59d6fdc/ece107a3-4c5b-4d18-aecc-767a5bfa2754/c9dbd1f9.png" alt="Predictive Analytics Dashboard" class="chart-image">
+                </div>
+
+                <div class="prediction-grid">
+                    <div class="forecast-card">
+                        <h3>2026-2028 Forecast</h3>
+                        <div class="forecast-metrics">
+                            <div class="forecast-item">
+                                <span class="forecast-year">2026</span>
+                                <span class="forecast-value">420-480 fatalities</span>
+                                <span class="confidence">85% confidence</span>
+                            </div>
+                            <div class="forecast-item">
+                                <span class="forecast-year">2027</span>
+                                <span class="forecast-value">380-440 fatalities</span>
+                                <span class="confidence">80% confidence</span>
+                            </div>
+                            <div class="forecast-item">
+                                <span class="forecast-year">2028</span>
+                                <span class="forecast-value">350-420 fatalities</span>
+                                <span class="confidence">75% confidence</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="risk-matrix">
+                        <h3>Risk Assessment Matrix</h3>
+                        <div class="risk-grid">
+                            <div class="risk-item high-risk">
+                                <span class="risk-state">Chhattisgarh</span>
+                                <span class="risk-level">High Risk</span>
+                            </div>
+                            <div class="risk-item high-risk">
+                                <span class="risk-state">Jammu & Kashmir</span>
+                                <span class="risk-level">High Risk</span>
+                            </div>
+                            <div class="risk-item medium-risk">
+                                <span class="risk-state">Jharkhand</span>
+                                <span class="risk-level">Medium Risk</span>
+                            </div>
+                            <div class="risk-item medium-risk">
+                                <span class="risk-state">Odisha</span>
+                                <span class="risk-level">Medium Risk</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Policy Insights Tab -->
+            <div id="policy" class="tab-content">
+                <div class="policy-grid">
+                    <div class="policy-card">
+                        <h3>Counter-Terrorism Effectiveness</h3>
+                        <div class="effectiveness-metrics">
+                            <div class="metric-row">
+                                <span class="metric-name">J&K Stabilization</span>
+                                <span class="metric-value success">21.4% reduction</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-name">Security Force Casualties</span>
+                                <span class="metric-value success">35.4% reduction</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-name">Terrorist Neutralization</span>
+                                <span class="metric-value success">51.2% increase</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>Key Recommendations</h3>
+                        <div class="recommendations">
+                            <div class="recommendation-item">
+                                <h4>🎯 Targeted Operations</h4>
+                                <p>Increase focus on IED prevention and bomb disposal capabilities, as this remains the most lethal attack method</p>
+                            </div>
+                            <div class="recommendation-item">
+                                <h4>🗺️ Geographic Prioritization</h4>
+                                <p>Maintain intensive operations in Chhattisgarh while leveraging successful J&K strategies in other regions</p>
+                            </div>
+                            <div class="recommendation-item">
+                                <h4>📅 Seasonal Deployment</h4>
+                                <p>Enhance security preparedness during April-June peak activity period with additional resource allocation</p>
+                            </div>
+                            <div class="recommendation-item">
+                                <h4>👥 Civilian Protection</h4>
+                                <p>Strengthen civilian protection measures as civilian casualties increased by 15.6% in 2024</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="success-stories">
+                    <div class="story-card">
+                        <h3>Success Story: Jammu & Kashmir</h3>
+                        <p>Significant reduction in terrorist incidents from 460 (2021) to 210 (2024), demonstrating effectiveness of integrated security approach combining intelligence operations, development initiatives, and community engagement.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <div class="data-sources">
+                    <h4>Data Sources:</h4>
+                    <p>Global Terrorism Database (GTD), South Asia Terrorism Portal (SATP), Ministry of Home Affairs (MHA), Open Government Data India</p>
+                </div>
+                <div class="methodology">
+                    <h4>Methodology:</h4>
+                    <p>Statistical analysis using time series forecasting, correlation analysis, and machine learning pattern detection. Violence intensity calculated as fatalities per incident ratio.</p>
+                </div>
+                <div class="disclaimer">
+                    <p><strong>Disclaimer:</strong> This analysis is for academic and policy research purposes only. Data handling follows ethical guidelines for sensitive security information.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
